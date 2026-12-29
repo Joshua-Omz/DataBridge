@@ -2,7 +2,7 @@
 
 Pure **C11** JSON ↔ XML conversion, validation, and external HTTPS exchange engine (`Jansson`, `Libxml2`, `libcurl`) built with **CMake/CTest**.
 
-> **Note:** The Go API orchestration backend (`../backend/`) and modular web client (`../frontend/`) live outside this directory to keep the C engine decoupled.
+> **Note:** The Go API orchestration backend (`../backend/`) and modular web client (`../frontend/`) live outside this directory to keep the C engine decoupled. See [../docs/ENGINE.md](../docs/ENGINE.md) for the full technical reference and IR ownership contracts.
 
 ## Architecture & Pipeline
 

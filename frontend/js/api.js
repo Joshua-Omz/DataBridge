@@ -1,4 +1,9 @@
-const API_BASE = "";
+const API_BASE =
+  window.location.port === "8080" ||
+  window.location.protocol === "https:" ||
+  (window.location.hostname !== "localhost" && window.location.hostname !== "127.0.0.1")
+    ? ""
+    : "http://localhost:8080";
 
 export async function runBridge({ input, mode, target, exchangeUrl }) {
   const response = await fetch(`${API_BASE}/api/run`, {
