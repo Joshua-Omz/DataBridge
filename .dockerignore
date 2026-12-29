@@ -1,0 +1,8 @@
+.git/
+.vscode/
+engine/build/
+engine/.cache/
+practice/
+docs/
+*.o
+*.a

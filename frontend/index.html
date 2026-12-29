@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataBridge — JSON / XML Conversion &amp; Exchange</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">DB</div>
+        <div>
+          <div class="brand-title">DataBridge Engine Demo</div>
+          <div class="brand-sub">C11 Core (Jansson &bull; Libxml2 &bull; libcurl) &rarr; Go API Bridge</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="pills" role="group" aria-label="Execution mode">
+          <button class="pill active" data-mode="convert" type="button">Convert</button>
+          <button class="pill" data-mode="validate" type="button">Validate</button>
+          <button class="pill" data-mode="exchange" type="button">Exchange</button>
+        </div>
+
+        <select id="targetSelect" title="Target output format">
+          <option value="auto">Auto &rarr; XML / JSON</option>
+          <option value="xml">Target: XML (--to xml)</option>
+          <option value="json">Target: JSON (--to json)</option>
+        </select>
+
+        <input
+          id="exchangeUrlInput"
+          type="url"
+          list="exchangePresets"
+          value="https://httpbin.org/post"
+          placeholder="https://httpbin.org/post"
+          title="External HTTPS exchange endpoint"
+          disabled
+        />
+        <datalist id="exchangePresets">
+          <option value="https://httpbin.org/post"></option>
+          <option value="https://postman-echo.com/post"></option>
+        </datalist>
+
+        <select id="sampleSelect" title="Load sample fixture">
+          <option value="">Load Sample...</option>
+          <option value="simple">Simple (JSON)</option>
+          <option value="nested">Nested / Repeated (XML)</option>
+          <option value="broken">Broken Syntax (JSON)</option>
+        </select>
+
+        <button id="runBtn" class="btn btn-primary" type="button">Run (Ctrl+Enter)</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section id="inputPane" class="pane">
+        <div class="pane-head">
+          <span>Input Payload (Editable / Drop File)</span>
+          <div class="pane-actions">
+            <input type="file" id="filePicker" accept=".json,.xml,.txt" hidden />
+            <button id="loadFileBtn" class="btn btn-ghost" type="button">Open File</button>
+            <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+          </div>
+        </div>
+        <textarea id="inputArea" spellcheck="false" placeholder="Paste JSON or XML here, drag &amp; drop a file, or pick a sample above..."></textarea>
+      </section>
+
+      <section class="pane">
+        <div class="pane-head">
+          <span id="outputTitle">Converted Output (stdout)</span>
+          <div class="pane-actions">
+            <button id="copyBtn" class="btn btn-ghost" type="button">Copy</button>
+            <button id="downloadBtn" class="btn btn-ghost" type="button">Download</button>
+          </div>
+        </div>
+        <pre id="outputPre" class="placeholder">Click Run to execute ./engine/build/databridge...</pre>
+      </section>
+    </main>
+
+    <footer class="inspector">
+      <div class="inspector-bar">
+        <div class="inspector-left">
+          <span id="statusBadge" class="badge">READY</span>
+          <span id="timingMeta" class="meta">0 ms</span>
+          <code id="cmdEcho" class="cmd-echo" title="Exact CLI invocation">./engine/build/databridge --in ...</code>
+        </div>
+        <button id="toggleLogBtn" class="btn btn-ghost" type="button">stderr / Exchange Receipt (0)</button>
+      </div>
+      <div id="logPanel" class="log-panel">
+        <pre id="logPre" class="info-log">No stderr output.</pre>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

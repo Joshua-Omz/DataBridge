@@ -1,0 +1,4 @@
+engine/build/
+engine/.cache/
+*.o
+*.a

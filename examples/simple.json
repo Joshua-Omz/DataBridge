@@ -1,0 +1,14 @@
+{
+  "service": "DataBridge",
+  "course": "IFT 403",
+  "active": true,
+  "version": 1,
+  "author": {
+    "name": "Joshua Omisanya",
+    "track": "Integrative Programming"
+  },
+  "formats": [
+    "json",
+    "xml"
+  ]
+}

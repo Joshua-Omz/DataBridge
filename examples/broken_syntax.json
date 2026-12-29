@@ -1,0 +1,9 @@
+{
+  "service": "DataBridge",
+  "version": 1,
+  "items": [
+    "json",
+    "xml"
+  ,
+  "missingCommaAfterObject": true
+}
