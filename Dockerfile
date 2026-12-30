@@ -59,4 +59,4 @@ RUN chmod +x /app/engine/build/databridge /app/databridge-backend /app/demo.sh \
 USER databridge
 EXPOSE 8080
 
-CMD ["/app/databridge-backend", "-addr", ":8080", "-bin", "/app/engine/build/databridge", "-frontend", "/app/frontend"]
+CMD ["/app/databridge-backend", "-bin", "/app/engine/build/databridge", "-frontend", "/app/frontend"]
